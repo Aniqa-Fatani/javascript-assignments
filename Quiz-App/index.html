@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Studio — JavaScript Objects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-shell">
+        <!-- Header -->
+        <header class="quiz-header">
+            <span class="tag">SMIT Assignment • JS Objects</span>
+            <h1>Quiz Studio</h1>
+            <p class="subtitle">Test your JavaScript &amp; Web fundamentals</p>
+        </header>
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="card start-card active">
+            <div class="meta-grid">
+                <div class="meta-box">
+                    <span>Questions</span>
+                    <strong id="meta-total">8</strong>
+                </div>
+                <div class="meta-box">
+                    <span>Topic</span>
+                    <strong>JS Objects &amp; DOM</strong>
+                </div>
+                <div class="meta-box">
+                    <span>Mode</span>
+                    <strong>Instant Check</strong>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="player-name">Your Name (Optional)</label>
+                <input type="text" id="player-name" placeholder="Enter your name...">
+            </div>
+
+            <div class="field">
+                <label for="category-select">Question Set</label>
+                <select id="category-select" onchange="updateMetaPreview()">
+                    <option value="all">All Questions (8)</option>
+                    <option value="objects">JavaScript Objects (4)</option>
+                    <option value="dom">DOM &amp; Events (4)</option>
+                </select>
+            </div>
+
+            <button type="button" class="btn btn-gold full-width" onclick="startQuiz()">Start Quiz</button>
+        </section>
+
+        <!-- Active Quiz Screen -->
+        <section id="quiz-screen" class="card">
+            <div class="top-bar">
+                <span id="question-counter" class="pill">Question 1 of 8</span>
+                <span id="live-score" class="pill teal-pill">Score: 0</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="question-category" class="q-category">Category</div>
+            <h2 id="question-text" class="question-text">Question text goes here</h2>
+
+            <div id="options-list" class="options-list"></div>
+
+            <div id="feedback-box" class="feedback-box" style="display: none;">
+                <strong id="feedback-title">Feedback</strong>
+                <p id="feedback-text"></p>
+            </div>
+
+            <div class="nav-footer">
+                <button type="button" class="btn btn-ghost" id="prev-btn" onclick="prevQuestion()">Previous</button>
+                <button type="button" class="btn btn-teal" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="result-screen" class="card">
+            <div class="result-hero">
+                <span class="pill teal-pill" id="result-badge">Completed</span>
+                <h2 id="result-greeting">Quiz Summary</h2>
+                <div class="score-ring">
+                    <span id="final-score">0 / 0</span>
+                    <small id="final-percent">0%</small>
+                </div>
+                <p id="result-remark" class="result-remark"></p>
+            </div>
+
+            <div id="review-list" class="review-list"></div>
+
+            <div class="result-actions">
+                <button type="button" class="btn btn-gold" onclick="restartQuiz()">Play Again</button>
+                <button type="button" class="btn btn-ghost" onclick="goHome()">Change Set</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
