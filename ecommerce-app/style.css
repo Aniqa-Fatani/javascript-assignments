@@ -1,0 +1,414 @@
+:root {
+    --ivory: #fbf8f3;
+    --cream-card: #ffffff;
+    --sand-tint: #f3ece0;
+    --emerald: #134639;
+    --emerald-deep: #0b2d24;
+    --gold: #c69749;
+    --gold-soft: #f5ebd6;
+    --ink: #1e2421;
+    --muted: #626d68;
+    --border-tone: rgba(19, 70, 57, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--ivory);
+    color: var(--ink);
+}
+
+/* Announcement Strip */
+.top-strip {
+    background: var(--emerald-deep);
+    color: var(--gold-soft);
+    font-size: 0.74rem;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+}
+
+/* Navbar */
+.atelier-nav {
+    background: rgba(251, 248, 243, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-tone);
+}
+
+.brand-logo {
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--emerald) !important;
+    font-size: 1.25rem;
+}
+
+.brand-logo span {
+    font-weight: 400;
+    color: var(--gold);
+}
+
+.atelier-nav .nav-link {
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.atelier-nav .nav-link:hover,
+.atelier-nav .nav-link.active {
+    color: var(--emerald);
+    background: var(--sand-tint);
+}
+
+.atelier-dropdown {
+    background: var(--cream-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 10px;
+}
+
+.atelier-dropdown .dropdown-item {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.atelier-dropdown .dropdown-item:hover {
+    background: var(--sand-tint);
+    color: var(--emerald);
+}
+
+.search-box {
+    background: var(--cream-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 8px;
+    min-width: 190px;
+}
+
+.search-box:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 0.2rem rgba(19, 70, 57, 0.12);
+}
+
+.bag-btn {
+    background: var(--emerald);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+}
+
+.bag-btn:hover {
+    background: var(--emerald-deep);
+    color: #fff;
+}
+
+.bag-badge {
+    background: var(--gold);
+    color: var(--emerald-deep);
+    margin-left: 4px;
+}
+
+/* Carousel Hero */
+.hero-slide {
+    height: 410px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.slide-one {
+    background-image: linear-gradient(120deg, #0b2d24 0%, #1c5c4b 55%, #3d6b58 100%);
+}
+
+.slide-two {
+    background-image: linear-gradient(120deg, #2b1d16 0%, #5c3a28 55%, #8a6240 100%);
+}
+
+.slide-three {
+    background-image: linear-gradient(120deg, #16282a 0%, #2b4c4e 55%, #517572 100%);
+}
+
+.hero-overlay {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(circle at 80% 30%, rgba(198, 151, 73, 0.22), rgba(0, 0, 0, 0.35));
+    color: #fff;
+    padding: 0 24px;
+}
+
+.hero-kicker {
+    display: inline-block;
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--gold-soft);
+    background: rgba(255, 255, 255, 0.12);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+
+.hero-overlay h1 {
+    font-size: 2.3rem;
+    font-weight: 800;
+    max-width: 620px;
+    margin-bottom: 10px;
+}
+
+.hero-overlay p {
+    font-size: 1rem;
+    max-width: 540px;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 20px;
+}
+
+/* Breadcrumb & Pills */
+.border-atelier {
+    border-color: var(--border-tone) !important;
+}
+
+.breadcrumb-item a {
+    color: var(--emerald);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.86rem;
+}
+
+.breadcrumb-item.active {
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.result-pill {
+    background: var(--sand-tint);
+    color: var(--emerald);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Product Cards with Brand Header at Top of Box */
+.product-card {
+    background: var(--cream-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 14px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 24px rgba(19, 70, 57, 0.06);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(19, 70, 57, 0.12);
+}
+
+/* Brand Header Banner at Top of Card Box */
+.card-brand-header {
+    background: var(--emerald);
+    color: var(--gold-soft);
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.card-brand-header span.cat-chip {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+}
+
+.card-img-wrap {
+    background: var(--sand-tint);
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.product-card:hover .card-img-wrap img {
+    transform: scale(1.04);
+}
+
+.badge-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--gold);
+    color: var(--emerald-deep);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+
+.product-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+}
+
+.product-desc {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 12px;
+    flex-grow: 1;
+}
+
+.product-meta {
+    font-size: 0.76rem;
+    color: var(--emerald);
+    background: var(--ivory);
+    border: 1px solid var(--border-tone);
+    border-radius: 6px;
+    padding: 5px 10px;
+    margin-bottom: 14px;
+}
+
+.price-text {
+    font-weight: 800;
+    color: var(--emerald);
+    font-size: 1.05rem;
+}
+
+/* Buttons */
+.btn-gold {
+    background: var(--gold);
+    color: var(--emerald-deep);
+    font-weight: 700;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 8px;
+}
+
+.btn-gold:hover {
+    background: #b58638;
+    color: #fff;
+}
+
+.btn-emerald {
+    background: var(--emerald);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.84rem;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+}
+
+.btn-emerald:hover {
+    background: var(--emerald-deep);
+    color: #fff;
+}
+
+.btn-outline-emerald {
+    border: 1px solid var(--emerald);
+    color: var(--emerald);
+    font-weight: 600;
+    font-size: 0.82rem;
+    border-radius: 8px;
+}
+
+.btn-outline-emerald:hover {
+    background: var(--emerald);
+    color: #fff;
+}
+
+/* Modal & Drawer */
+.atelier-modal,
+.atelier-drawer {
+    background: var(--ivory);
+    color: var(--ink);
+}
+
+.brand-pill {
+    display: inline-block;
+    background: var(--emerald);
+    color: var(--gold-soft);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.modal-preview-img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border: 1px solid var(--border-tone);
+}
+
+.spec-box {
+    background: var(--cream-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+}
+
+.cart-row {
+    background: var(--cream-card);
+    border: 1px solid var(--border-tone);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.text-emerald {
+    color: var(--emerald) !important;
+}
+
+/* Footer */
+.atelier-footer {
+    background: var(--emerald-deep);
+    color: var(--gold-soft);
+    font-size: 0.84rem;
+}
+
+@media (max-width: 576px) {
+    .hero-slide {
+        height: 330px;
+    }
+
+    .hero-overlay h1 {
+        font-size: 1.65rem;
+    }
+}
