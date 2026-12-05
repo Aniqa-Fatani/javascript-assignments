@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2d24">
+  <meta name="description" content="ZAYAH ATELIER — a curated Pakistani fashion, beauty, accessories and home appliance storefront demo.">
+  <title>ZAYAH ATELIER — Pakistani Fashion, Beauty & Living</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="top-strip text-center py-2">
+    PAKISTANI LABELS • COMPLIMENTARY DELIVERY ON ORDERS OF RS. 5,000 OR MORE
+  </div>
+
+  <nav class="navbar navbar-expand-lg sticky-top atelier-nav" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand-logo" href="#" data-action="home">ZAYAH <span>ATELIER</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#atelierNavbar" aria-controls="atelierNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="atelierNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#" data-action="home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-department="couture">Couture</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-department="beauty">Beauty</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-department="accessories">Accessories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-department="appliances">Home &amp; Living</a></li>
+        </ul>
+        <div class="nav-tools d-flex flex-wrap align-items-center gap-2">
+          <label class="visually-hidden" for="department-select">Select department</label>
+          <select id="department-select" class="form-select form-select-sm atelier-select">
+            <option value="">All Departments</option>
+          </select>
+          <label class="visually-hidden" for="category-select">Select category</label>
+          <select id="category-select" class="form-select form-select-sm atelier-select" disabled>
+            <option value="">All Categories</option>
+          </select>
+          <div class="input-group input-group-sm search-group">
+            <label class="visually-hidden" for="search-input">Search products</label>
+            <input type="search" id="search-input" class="form-control search-box" placeholder="Search products or brands..." autocomplete="off">
+            <button type="button" class="btn btn-gold-sm" id="search-button">Search</button>
+          </div>
+          <button type="button" class="btn bag-btn position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" aria-controls="cartDrawer">
+            Bag <span id="cart-count" class="badge rounded-pill bag-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header id="atelierCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6500" aria-label="Featured departments">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#atelierCarousel" data-bs-slide-to="0" class="active" aria-label="Couture slide" aria-current="true"></button>
+      <button type="button" data-bs-target="#atelierCarousel" data-bs-slide-to="1" aria-label="Beauty slide"></button>
+      <button type="button" data-bs-target="#atelierCarousel" data-bs-slide-to="2" aria-label="Accessories slide"></button>
+      <button type="button" data-bs-target="#atelierCarousel" data-bs-slide-to="3" aria-label="Home appliances slide"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active hero-slide slide-couture">
+        <div class="hero-overlay"><div class="container">
+          <span class="hero-kicker">ALKARAM STUDIO • SAPPHIRE</span>
+          <h1>Pakistani Craft, Contemporary Style</h1>
+          <p>Discover embroidered velvet, seasonal fabrics and shawls from Pakistani labels.</p>
+          <button type="button" class="btn btn-gold" data-department="couture">Explore Couture</button>
+        </div></div>
+      </div>
+      <div class="carousel-item hero-slide slide-beauty">
+        <div class="hero-overlay"><div class="container">
+          <span class="hero-kicker">SAEED GHANI • MEDORA OF LONDON</span>
+          <h1>Everyday Beauty &amp; Care Rituals</h1>
+          <p>Explore skincare, botanical haircare and classic nail colours from local Pakistani brands.</p>
+          <button type="button" class="btn btn-gold" data-department="beauty">Shop Beauty &amp; Care</button>
+        </div></div>
+      </div>
+      <div class="carousel-item hero-slide slide-accessories">
+        <div class="hero-overlay"><div class="container">
+          <span class="hero-kicker">AVENOR • SAHELIYAN • JAFFERJEES</span>
+          <h1>Jewelry, Handwork &amp; Leather</h1>
+          <p>Statement jewelry, embroidered potli bags and leather accessories from Pakistani makers.</p>
+          <button type="button" class="btn btn-gold" data-department="accessories">Browse Accessories</button>
+        </div></div>
+      </div>
+      <div class="carousel-item hero-slide slide-home">
+        <div class="hero-overlay"><div class="container">
+          <span class="hero-kicker">DAWLANCE • WESTPOINT</span>
+          <h1>Reliable Home &amp; Kitchen Essentials</h1>
+          <p>Browse everyday kitchen and laundry appliances from established Pakistani-market brands.</p>
+          <button type="button" class="btn btn-gold" data-department="appliances">Discover Appliances</button>
+        </div></div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#atelierCarousel" data-bs-slide="prev" aria-label="Previous slide"><span class="carousel-control-prev-icon"></span></button>
+    <button class="carousel-control-next" type="button" data-bs-target="#atelierCarousel" data-bs-slide="next" aria-label="Next slide"><span class="carousel-control-next-icon"></span></button>
+  </header>
+
+  <section class="container pt-4" aria-label="Product catalogue controls">
+    <div class="catalog-toolbar d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3">
+      <div>
+        <p class="eyebrow mb-1">THE ZAYAH EDIT</p>
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb mb-0" id="breadcrumb-trail">
+          <li class="breadcrumb-item active" aria-current="page">All Departments</li>
+        </ol></nav>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span id="result-counter" class="result-pill" aria-live="polite">0 Products</span>
+        <button type="button" id="clear-filter-btn" class="btn btn-sm btn-outline-emerald d-none">Reset Filters</button>
+      </div>
+    </div>
+    <p class="catalog-note mb-0">Product photographs link to the brands' own product pages. Prices shown are illustrative assignment values and may differ from current brand prices.</p>
+  </section>
+
+  <main class="container py-4 pb-5">
+    <div id="productsContainer" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" aria-live="polite"></div>
+  </main>
+
+  <footer class="atelier-footer py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span><strong>ZAYAH ATELIER</strong> • Pakistani Fashion, Beauty &amp; Lifestyle Storefront</span>
+      <small>Frontend assignment demo • No real orders or payments are processed</small>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="modal-product-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content atelier-modal">
+        <div class="modal-header border-bottom border-atelier">
+          <div><span id="modal-brand-tag" class="brand-pill">BRAND</span><h2 class="modal-title h5 mt-1" id="modal-product-title">Product Title</h2></div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body"><div class="row g-4 align-items-center">
+          <div class="col-md-5"><img id="modal-product-img" src="" alt="" class="img-fluid rounded-3 modal-preview-img" referrerpolicy="no-referrer"></div>
+          <div class="col-md-7">
+            <p class="text-muted small text-uppercase mb-1" id="modal-breadcrumb-label"></p>
+            <p id="modal-product-desc" class="mb-3"></p>
+            <div class="spec-box mb-3" id="modal-product-specs"></div>
+            <h3 class="price-text h4 mb-3" id="modal-product-price"></h3>
+            <button type="button" class="btn btn-emerald w-100 mb-3" id="modal-add-btn">Add to Bag</button>
+            <a id="modal-source-link" class="brand-source-link" href="#" target="_blank" rel="noopener noreferrer">View on Brand Website ↗</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="offcanvas offcanvas-end atelier-drawer" tabindex="-1" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+    <div class="offcanvas-header border-bottom border-atelier">
+      <h2 class="offcanvas-title h5" id="cartDrawerTitle">Your Shopping Bag</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close shopping bag"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="cart-items-list" class="flex-grow-1 overflow-auto"></div>
+      <p id="delivery-hint" class="delivery-hint text-center small mb-3" aria-live="polite"></p>
+      <div class="pt-3 border-top border-atelier mt-auto">
+        <div class="d-flex justify-content-between mb-2"><span class="text-muted">Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div>
+        <div class="d-flex justify-content-between mb-3"><span class="text-muted">Delivery</span><span id="cart-shipping" class="text-emerald fw-semibold">Rs. 0</span></div>
+        <div class="d-flex justify-content-between fs-5 mb-3"><strong>Total</strong><strong class="price-text" id="cart-total">Rs. 0</strong></div>
+        <button type="button" class="btn btn-gold w-100" id="checkout-button">Continue to Checkout</button>
+        <p id="checkout-msg" class="text-center small mt-2 mb-0 text-emerald fw-semibold" role="status"></p>
+        <p class="checkout-note">Demo storefront only: checkout does not collect payment or place a real order.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
