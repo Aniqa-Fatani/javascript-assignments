@@ -30,6 +30,7 @@ a clean and modular digital archive of JavaScript solutions covering core progra
 | Light and Dark mode UI | editorial landing page with light & dark theme switching | [view site](https://aniqa-fatani.github.io/javascript-assignments/Light%20and%20Dark%20mode%20UI/) |
 | Quiz App | interactive quiz app built with javascript objects & instant feedback | [view site](https://aniqa-fatani.github.io/javascript-assignments/Quiz-App/) |
 | ecommerce-app | multi-department store built with nested objects, brand filters & shopping bag | [view site](https://aniqa-fatani.github.io/javascript-assignments/ecommerce-app/) |
+| quiz-window-app | interactive quiz app running in a new window with nested objects & timer | [view site](https://aniqa-fatani.github.io/javascript-assignments/quiz-window-app/) |
 
 ---
 ## 🛠️ tech stack
