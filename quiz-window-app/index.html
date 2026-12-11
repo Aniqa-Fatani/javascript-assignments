@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meridian Vault — New Window Quiz Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient-glow glow-one"></div>
+    <div class="ambient-glow glow-two"></div>
+
+    <div class="vault-container">
+        <!-- Top Bar -->
+        <header class="vault-header">
+            <div class="brand-cluster">
+                <span class="brand-dot"></span>
+                <span class="brand-name">MERIDIAN VAULT</span>
+            </div>
+            <span class="edition-badge">NEW WINDOW QUIZ ENGINE</span>
+        </header>
+
+        <!-- Main Split Console -->
+        <main class="console-grid">
+            <!-- Left: Deck Selector & Instant New-Window Start -->
+            <section class="panel control-panel">
+                <p class="eyebrow">NESTED OBJECT QUESTION BANK</p>
+                <h1>Start Your Quiz in a Dedicated Window</h1>
+                <p class="panel-desc">
+                    Select a subject domain and topic module from the nested JavaScript object. Clicking launch opens a separate quiz window where Question 1 starts right away.
+                </p>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="candidate-name">Participant Name</label>
+                        <input type="text" id="candidate-name" placeholder="Enter your name">
+                    </div>
+                    <div class="input-group">
+                        <label for="timer-select">Timer Rule</label>
+                        <select id="timer-select">
+                            <option value="0">Relaxed (No Timer)</option>
+                            <option value="20">20s per Question</option>
+                            <option value="12">12s Blitz</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="domain-select">1. Subject Domain</label>
+                        <select id="domain-select" onchange="syncModules()"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="module-select">2. Nested Topic Module</label>
+                        <select id="module-select" onchange="updateDeckSummary()"></select>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <button type="button" class="btn-champagne" onclick="startQuizInNewWindow()">
+                        Launch &amp; Start in New Window
+                    </button>
+                    <button type="button" class="btn-ghost" onclick="openDockedWindow()">
+                        Open Docked Window View
+                    </button>
+                </div>
+
+                <p id="status-banner" class="status-banner" role="status"></p>
+            </section>
+
+            <!-- Right: Live Nested Object Inspector Card -->
+            <aside class="panel inspector-panel">
+                <div class="inspector-top">
+                    <span class="inspector-label">ACTIVE DECK BLUEPRINT</span>
+                    <span id="deck-q-count" class="count-chip">0 Questions</span>
+                </div>
+
+                <h2 id="deck-title" class="deck-title">All Domains</h2>
+                <p id="deck-subtitle" class="deck-subtitle">Full nested object collection</p>
+
+                <div class="stats-strip">
+                    <div class="stat-cell">
+                        <span class="stat-k">Structure</span>
+                        <strong class="stat-v">3-Level Object</strong>
+                    </div>
+                    <div class="stat-cell">
+                        <span class="stat-k">Target</span>
+                        <strong class="stat-v">Pop-Up Window</strong>
+                    </div>
+                    <div class="stat-cell">
+                        <span class="stat-k">Scoring</span>
+                        <strong class="stat-v">Live + Review</strong>
+                    </div>
+                </div>
+
+                <div class="preview-list-wrap">
+                    <div class="preview-heading">Questions in Selected Deck</div>
+                    <div id="deck-question-preview" class="preview-list"></div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Docked Window Fallback (Shown only if user clicks "Open Docked Window View" or pop-ups are blocked) -->
+        <section id="docked-window-section" class="docked-section hidden">
+            <div class="docked-titlebar">
+                <div class="window-dots">
+                    <span class="dot red"></span>
+                    <span class="dot amber"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="docked-title">Meridian Quiz — Active Session Window</span>
+                <button type="button" class="btn-mini" onclick="closeDockedWindow()">Close Window</button>
+            </div>
+            <div id="docked-quiz-stage" class="docked-body"></div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
