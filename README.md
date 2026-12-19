@@ -31,6 +31,7 @@ a clean and modular digital archive of JavaScript solutions covering core progra
 | Quiz App | interactive quiz app built with javascript objects & instant feedback | [view site](https://aniqa-fatani.github.io/javascript-assignments/Quiz-App/) |
 | ecommerce-app | multi-department store built with nested objects, brand filters & shopping bag | [view site](https://aniqa-fatani.github.io/javascript-assignments/ecommerce-app/) |
 | quiz-window-app | interactive quiz app running in a new window with nested objects & timer | [view site](https://aniqa-fatani.github.io/javascript-assignments/quiz-window-app/) |
+| post-app-localstorage | social feed post app with create, edit, delete, likes, comments & localStorage persistence | [view site](https://aniqa-fatani.github.io/javascript-assignments/post-app-localstorage/) |
 
 ---
 ## 🛠️ tech stack
