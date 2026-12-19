@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseFeed — Social Post App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-mark">PF</span>
+                <span>PulseFeed</span>
+            </div>
+
+            <div class="nav-search">
+                <input type="search" id="search-input" placeholder="Search posts, people, or #tags..." oninput="renderFeed()">
+            </div>
+
+            <nav class="nav-actions">
+                <button type="button" class="nav-btn active" id="tab-feed" onclick="switchTab('feed')">Feed</button>
+                <button type="button" class="nav-btn" id="tab-saved" onclick="switchTab('saved')">Saved</button>
+                <button type="button" class="create-btn" onclick="openComposer()">+ Create Post</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="shell">
+        <!-- Left Rail: Profile Card -->
+        <aside class="left-rail">
+            <div class="profile-card">
+                <div class="profile-banner"></div>
+                <div class="avatar-lg" id="me-avatar">AF</div>
+                <h2 class="profile-name">Aniqa Tariq Fatani</h2>
+                <p class="profile-handle">@aniqa.fatani</p>
+                <p class="profile-bio">Movement, code, and late-night thoughts.</p>
+                <div class="profile-counts">
+                    <div><strong id="count-posts">0</strong><span>Posts</span></div>
+                    <div><strong id="count-likes">0</strong><span>Likes</span></div>
+                    <div><strong id="count-saved">0</strong><span>Saved</span></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Column: Stories + Inline Box + Feed -->
+        <section class="center-feed">
+            <div class="stories-strip" id="stories-strip"></div>
+
+            <div class="quick-composer" onclick="openComposer()">
+                <div class="avatar-sm">AF</div>
+                <div class="quick-placeholder">What's on your mind? Share a photo or update...</div>
+                <span class="quick-chip">Photo / Note</span>
+            </div>
+
+            <div class="filter-bar" id="filter-bar"></div>
+
+            <div class="feed-list" id="posts-feed"></div>
+        </section>
+
+        <!-- Right Rail: Trending Topics -->
+        <aside class="right-rail">
+            <div class="side-card">
+                <h3>Trending Topics</h3>
+                <div class="topic-list" id="trending-topics"></div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Create / Edit Post Modal -->
+    <div class="modal-backdrop hidden" id="composer-modal" onclick="handleBackdropClick(event)">
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="modal-title">Create Post</h2>
+                <button type="button" class="close-btn" onclick="closeComposer()">✕</button>
+            </div>
+
+            <form id="post-form" onsubmit="handlePostSubmit(event)">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="post-author">Display Name</label>
+                        <input type="text" id="post-author" maxlength="45" value="Aniqa Fatani" required>
+                    </div>
+                    <div class="field">
+                        <label for="post-category">Category</label>
+                        <select id="post-category">
+                            <option value="General">General</option>
+                            <option value="Campus">Campus</option>
+                            <option value="Design">Design</option>
+                            <option value="Coding">Coding</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="post-caption">Caption</label>
+                    <textarea id="post-caption" rows="4" maxlength="800" placeholder="Write something for your feed..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label for="post-image">Photo URL (optional)</label>
+                        <input type="url" id="post-image" placeholder="https://images.unsplash.com/...">
+                    </div>
+                    <div class="field">
+                        <label for="post-tags">Tags (comma separated)</label>
+                        <input type="text" id="post-tags" maxlength="100" placeholder="study, ui, weekend">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeComposer()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="submit-btn">Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
